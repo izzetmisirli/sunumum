@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Ada valo gelicek misin?</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  h1 {
+    margin-bottom: 40px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 20px;
+  }
+
+  button {
+    padding: 20px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  #yes {
+    background: green;
+    color: white;
+  }
+
+  #no {
+    background: red;
+    color: white;
+  }
+
+  #message {
+    margin-top: 30px;
+    font-size: 26px;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  .heart {
+    position: fixed;
+    font-size: 30px;
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<h1>Ada valo gelicek misin?</h1>
+
+<div class="buttons">
+  <button id="yes">Evet</button>
+  <button id="no">Hayır</button>
+</div>
+
+<div id="message">Biliyordum😉😊</div>
+
+<script>
+  const yesBtn = document.getElementById('yes');
+  const noBtn = document.getElementById('no');
+  const message = document.getElementById('message');
+
+  let yesSize = 20;
+  let noSize = 20;
+  let noClicks = 0;
+
+  noBtn.addEventListener('click', () => {
+    noClicks++;
+
+    yesSize += 25;
+    noSize -= 8;
+
+    if (noSize <= 0 || noClicks >= 4) {
+      noBtn.style.display = 'none';
+    } else {
+      noBtn.style.fontSize = noSize + 'px';
+    }
+
+    yesBtn.style.fontSize = yesSize + 'px';
+  });
+
+  yesBtn.addEventListener('click', () => {
+    message.style.opacity = 1;
+
+    for (let i = 0; i < 4; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerText = '❤️😊';
+
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = Math.random() * window.innerHeight + 'px';
+
+      document.body.appendChild(heart);
+    }
+  });
+</script>
+
+</body>
+</html>
